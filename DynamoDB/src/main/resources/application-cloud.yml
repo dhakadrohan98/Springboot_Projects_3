@@ -1,0 +1,4 @@
+aws:
+  region: ap-south-1
+  dynamodb:
+    table-name: payments
