@@ -1,0 +1,7 @@
+aws:
+  region: ap-south-1
+  dynamodb:
+    endpoint: http://localhost:8000
+    table-name: payments
+    access-key: localAccessKey
+    secret-key: local39hbdw0ynrjsecretKey
