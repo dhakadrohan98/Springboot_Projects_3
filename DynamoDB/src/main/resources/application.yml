@@ -3,4 +3,10 @@ spring:
     name: payment-service
 
 server:
-  port: 8080
+  port: 8081
+
+grpc:
+  client:
+    company-service:
+      host: localhost
+      port: 9090
