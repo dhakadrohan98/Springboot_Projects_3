@@ -1,5 +1,7 @@
 package org.codeship.DynamoDB.service;
 
+import org.codeship.DynamoDB.dto.requestdto.PaginationRequest;
+import org.codeship.DynamoDB.dto.requestdto.PaginationResponse;
 import org.codeship.DynamoDB.dto.requestdto.PaymentRequest;
 import org.codeship.DynamoDB.model.Payment;
 import org.codeship.DynamoDB.repository.PaymentRepository;
@@ -40,5 +42,20 @@ public class PaymentService {
                                 "payment not found"
                         )
                 );
+    }
+
+    public PaginationResponse<Payment> getAllPayments(PaginationRequest paginationRequest) {
+        if(paginationRequest.pazeSize() < 1 || paginationRequest.pazeSize() > 100) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "page limit size must be b/w 1 and 100");
+        }
+        return paymentRepository.findAll(paginationRequest);
+    }
+
+    public Payment updatePaymentStatus(String paymentId, String status) {
+        return paymentRepository.updateStatus(paymentId, status);
+    }
+
+    public void deletePayment(String paymentId) {
+        paymentRepository.deleteById(paymentId);
     }
 }
