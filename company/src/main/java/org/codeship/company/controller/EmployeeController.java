@@ -81,6 +81,4 @@ public class EmployeeController {
         this.employeeService.deleteById(Long.valueOf(empId));
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
-
-
 }
